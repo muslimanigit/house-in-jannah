@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", "Times New Roman", serif;
+  --font-sans: "Jost", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-cream: #faf6ec;
+  --color-parchment: #f3ecdd;
+  --color-ivory: #fffdf7;
+  --color-sand: #e7dcc4;
+  --color-emerald-deep: #143f33;
+  --color-emerald: #276049;
+  --color-emerald-soft: #3f7d63;
+  --color-sage: #a8bfae;
+  --color-sage-light: #d3e2d5;
+  --color-gold: #b08a3c;
+  --color-gold-soft: #d9bd85;
+  --color-ink: #2c2a24;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-sage-light);
+}
+
+@keyframes house-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.house-cell {
+  animation: house-in 0.35s ease-out both;
+}
+
+.hij-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--color-emerald) var(--fill, 50%), var(--color-sand) var(--fill, 50%));
+  outline: none;
+  cursor: pointer;
+}
+
+.hij-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--color-ivory);
+  border: 3px solid var(--color-emerald);
+  box-shadow: 0 2px 8px rgba(20, 63, 51, 0.25);
+  transition: transform 0.15s ease;
+}
+
+.hij-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.hij-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--color-ivory);
+  border: 3px solid var(--color-emerald);
+  box-shadow: 0 2px 8px rgba(20, 63, 51, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .house-cell {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
